@@ -107,3 +107,12 @@ This solution implements a robust coordinate system transformation pipeline to h
 
 ## Future Improvements
 Given more time, I would replace the placeholder constant vector shift with an localized iterative closest point (ICP) match or edge-detection filters using `boundaries.tif` arrays to map alignment vectors dynamically per plot sector.
+
+# 🎥 Project Walkthrough Video (Silent due to audio driver block)
+[PASTE YOUR VIDEO LINK HERE]
+
+### Written Walkthrough & Technical Commentary:
+Because of a local microphone hardware block, I have provided the commentary for my video walkthrough below:
+
+* **0:00 - 1:00 (Code Architecture):** In the video, I am showcasing `solution.py`. To eliminate the spatial distortion caused by moving raw lat/lon degrees, my code converts each plot dynamically using `geom_series.estimate_utm_crs()`. This shifts the geometry in true physical meters ($5.0\text{ m}$ East, $5.0\text{ m}$ North) inside a local UTM zone before safely re-projecting back to `EPSG:4326`.
+* **1:00 - 2:00 (Execution & Validation):** Next, I demonstrate running the pipeline via `uv run solution.py`. The environment builds instantly, processes all 2,457 plots for Vadnerbhairav village, and writes a contract-compliant, structured `predictions.geojson` file indexed by `plot_number`.
